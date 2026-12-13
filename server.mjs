@@ -1071,6 +1071,7 @@ async function firstSuccess(dir, url, clients, flags, timeoutMs) {
     lastClient = client;
     last = await run("yt-dlp", ytdlpCommandArgs(url, client, flags), timeoutMs, dir);
     if (last.code === 0) return { result: last, client };
+    console.warn("yt-dlp failed", JSON.stringify({ client, code: last.code, stderr: String(last.stderr).slice(-500) }));
   }
   return { result: last, client: lastClient };
 }

@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: chordline-analyzer
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://stephenhunter.github.io
+      - key: ANALYZER_CACHE
+        value: /tmp/chordline.sqlite
+      - key: MAX_DURATION_SEC
+        value: "900"
+      - key: RATE_LIMIT_MAX
+        value: "8"
+      - key: RATE_LIMIT_WINDOW_MS
+        value: "600000"
